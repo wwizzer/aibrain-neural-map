@@ -197,6 +197,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x04060f);
 
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 60);
+camera.fov = window.innerWidth / window.innerHeight < 0.85 ? 66 : 42;
+camera.updateProjectionMatrix();
 camera.position.set(0.4, 2.2, 6.2);
 
 const controls = new OrbitControls(camera, canvas);
@@ -1186,6 +1188,7 @@ function onResize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   camera.aspect = w / h;
+  camera.fov = w / h < 0.85 ? 66 : 42;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
   renderer.setSize(w, h);
